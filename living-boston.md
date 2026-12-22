@@ -315,6 +315,8 @@ useful to a planning tool:
 
 ## Related
 
+- [Living Los Angeles](living-la.md): a fork of this commit for a larger, hillier
+  city, with fixes for roads on slopes, bridge decks and buildings in pieces.
 - [OpenGeoWorld](opengeoworld.md): per-value provenance and better roofs.
 - [San Francisco on WebGPU](sanfrancisco-webgpu.md): per-building IDs and the
   "alive" texture, the ID-keyed version of the year filter here.
