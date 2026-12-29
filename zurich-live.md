@@ -106,7 +106,8 @@ because the browser draws them from facts.
   scale how many appear, and rain or snow cuts the cyclists. Trams run the real
   lines with hourly frequencies from the timetable. An easy, honest realism gain
   wherever a city publishes counts.
-- **Signals react to traffic**, holding green for whoever is waiting, trams first.
+- **Signals give way to trams and buses.** An approaching one calls or holds its green;
+  otherwise they cycle on timers, and cars have no say.
   [Moveet](moveet.md) and [bartsim](bartsim.md) run them from the clock alone, which
   fits our rule that traffic is a pure function of scene time better.
 - **Live weather with no server.** The browser reads MeteoSwiss radar and stations
