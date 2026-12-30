@@ -145,6 +145,8 @@ because the browser draws them from facts.
 
 ## Related
 
+- "Zürich Live" by Sammy Dave, on the [Living World](https://world.pja.fyi) list, is a
+  different project with nearly the same name. We haven't read it.
 - [bikenyc](bikenyc.md): the same kind of ride with a strip list per street, all
   from facts, 13.8 MB for Manhattan.
 - [Street Profiles](profily-ulic.md): survey surfaces first, then guesses, for one
