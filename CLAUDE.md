@@ -1,8 +1,7 @@
 # 3D geospatial prior art
 
 Research notes on external projects that inform 3DStreet (https://github.com/3DStreet/3dstreet).
-One Markdown file per project, indexed in `README.md`. `the-same-city.md` is the cross-project analysis
-and `meta-city-talk.md` the talk based on it.
+One Markdown file per project, indexed in `README.md`. `the-same-city.md` is the cross-project analysis.
 
 To add an entry, follow "Adding an entry" in `README.md`:
 - Clone the project into a scratch folder, read it at a pinned commit, and record that SHA and its date.

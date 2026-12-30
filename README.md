@@ -22,7 +22,6 @@ needs a license check first (our code is AGPL-3.0).
 
 - **[Why is everyone building the same city?](the-same-city.md)** What these projects
   have in common, and which parts could be shared.
-- **[Meta City](meta-city-talk.md)**, the 5-minute talk version.
 
 ## Can we use the code?
 

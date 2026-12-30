@@ -1,6 +1,6 @@
 # Why is everyone building the same city?
 
-[Prior-art index](README.md) · [5-minute talk](meta-city-talk.md)
+[Prior-art index](README.md)
 
 Written 2026-12-30. This note is about the whole folder, not one project. It
 starts from a blog post and its Hacker News thread, checks the claim against the
