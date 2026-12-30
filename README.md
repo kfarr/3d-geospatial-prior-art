@@ -18,36 +18,71 @@ records what the project is, its license, the exact commit we read, and which
 dependencies: nothing here is imported, and copying code from any of them
 needs a license check first (our code is AGPL-3.0).
 
-#### To add: 
-* GMNS - https://zephyr-data-specs.github.io/GMNS/spec/node/
-* OpenSidewalks - https://tcat.cs.washington.edu/opensidewalks/
-* FableFlight - https://github.com/FableFlightTeam/FableFlight (Rust, MIT; bridge heights without deck data, facade types; cited in [LocationQuest](locationquest.md))
+## Start here
 
+- **[Why is everyone building the same city?](the-same-city.md)** What these projects
+  have in common, and which parts could be shared.
+
+## Can we use the code?
+
+3DStreet is AGPL-3.0. This is our reading of each license, not legal advice. Data and
+art often have other terms than the code, so check the project's note before copying.
+
+| | Projects |
+|---|---|
+| 🟢 **Yes**, keep their notice | **MIT:** Living Boston, Living Los Angeles, Valdrada, OpenGeoWorld, Slop New York, LocationQuest, Open Cambridge, zoningviz, Street Profiles, Moveet, fable51-worlds, japan-rail-sim · **Apache-2.0:** strassenraumkarte · **AGPL-3.0:** bartsim |
+| 🟡 **Ask first**, license unclear | procedural-tokyo and Cable Car Simulator (named in `package.json`, no LICENSE file) · buildings-generator (none stated in the README) |
+| 🔴 **No**, ideas only | bikenyc (its map tables are ODbL), SanFrancisco, Zurich, live, Teleoperator |
+
+**Map data:** nearly all of them contain OpenStreetMap data, so a compiled city is
+usually ODbL: credit it, and keep any database you publish from it open.
 
 ## Index
 
-| Project | What it is | License | Read at | Feeds |
+Grouped by what a project is for. **↳ marks a fork or direct descendant** of the row
+above. Full license terms, data terms and what we didn't check are in each note.
+
+### City engines: one codebase, many places
+
+| Project | What it is | Code | Read at | Feeds |
 |---|---|---|---|---|
-| [jeantimex/tokyo](https://github.com/jeantimex/tokyo) ("procedural-tokyo") | three.js driving game: PLATEAU + OSM + GSI compiled offline into binary 256 m tiles, procedural detail in the client | MIT per `package.json` (no LICENSE file yet) | `5a42b00` (2026-10-04) | #1930, #2004, #2083, #2090; [notes](procedural-tokyo.md) |
-| [kfarr/zoningviz](https://github.com/kfarr/zoningviz) | parcel redevelopment simulator: per-city adapter → normalized parcel parquet → Monte Carlo; 3DStreet POC | MIT | `a6bc1aa` (main), `d07699a` (`poc/3dstreet-integration`) | #1784, #1744, #2083, #2090; [notes](zoningviz.md) |
-| [osmberlin/strassenraumkarte](https://github.com/osmberlin/strassenraumkarte) | Berlin street-space micromap: osm2pgsql + `lanes.lua` lane model per way + PostGIS | Apache-2.0 | see the issues | #2004, #2005 (the research lives in those issue bodies) |
-| [PhiloLabs/fable51-worlds](https://github.com/PhiloLabs/fable51-worlds) | agent swarms build a city twin as Three.js code, refined by a visual loop against photos with reviewer agents | MIT | `d240284` (2026-09-08) | #2083, #2090; [notes](fable51-worlds.md) |
-| [akbartus/buildings-generator](https://github.com/akbartus/buildings-generator) | builds a real place's buildings: OSM footprints + lidar heights + a vision model filling a JSON recipe per building from Mapillary photos → parametric kernel (`3d/mesh/archkit.js`); grew out of fable51-worlds | see the notes | README only (repo not readable from our session) | #2083, #2090, #1744; [notes](buildings-generator.md) |
-| [alzin/japan-rail-sim](https://github.com/alzin/japan-rail-sim) | rail sim; track profile, sleeper and catenary dimensions | MIT | see the issue | #2004 rail fidelity |
-| [mkturkcan/valdrada](https://github.com/mkturkcan/valdrada) (Valdrada, formerly BoundlessNYC) | four NYC boroughs compiled from municipal records (footprints joined to PLUTO by BBL, CSCL centrelines, city registries) into `CTL1` tiles; traffic, perception ground truth, CARLA-style API; OpenUSD export rendered in Blender Cycles and Unreal Engine 5; the architecture procedural-tokyo follows | MIT code; compiled city ODbL | `f453c1d` (v0.2.1), `bef9783` (v0.3.1, 2026-10-09) | #2090, #1930, #2004, #2083, play mode, AI rendering; [notes](valdrada.md) |
-| [ericrius1/SanFrancisco](https://github.com/ericrius1/SanFrancisco) | open-world multiplayer San Francisco on three.js WebGPU: OSM + DEM → 800 m GLB tiles (quantized, meshopt; 14 MB gzipped for the city), CityGen buildings with OSM IDs, per-building "alive" texture, film-style post chain | **none** (all rights reserved) | `696f7f7` (2026-10-01) | #2090, #2083, play mode, rendering; [notes](sanfrancisco-webgpu.md) |
-| [mrdoob/slop-newyork](https://github.com/mrdoob/slop-newyork) | drivable 1:1 Manhattan on three.js WebGPU: CSCL centrelines, NYC Parks and OSM compiled into one 1.1 MB module; blocks are what's left after stamping roadways at curb width; every building procedural by neighbourhood profile; IDM traffic on a lane graph derived from the built curbs | MIT code; NYC Open Data + OSM (ODbL) | `1b54e16` (2026-10-24) | #2090, #2083, #2004, #1930, play mode, rendering; [notes](slop-newyork.md) |
-| [perezjoan/opengeoworld](https://github.com/perezjoan/opengeoworld) (OpenGeoWorld) | any place on Earth (≤ 1 km radius) built live in the browser from open data, no server or key: IGN/OSM vector tiles/DEMs/orthophotos → pitched roofs (lower envelope of planes), terrain-draped road and sidewalk ribbons, bridge-deck graph solve, quay walls → one GLB with georeference and per-value provenance (also GeoJSON, 3D Tiles); walkable on the awe engine | **MIT** (code); generated facade tiles free to reuse; data IGN Etalab 2.0 / OSM ODbL | `2c42aa2` (v1.0.1, 2026-11-25) | #2083 roofs, #1930, #2004, #2090, exports; [notes](opengeoworld.md) |
-| [RealMithrandir/living-boston](https://github.com/RealMithrandir/living-boston) (Living Boston) | metro Boston on live public data in three.js: official I3S model + LiDAR (or worldwide OSM/Overture) baked into `LBT2` tiles, with separately versioned side layers (parcel records, year per vertex, approved projects, overlays); engine/city-folder split, typed source registry, `basis` on every live item | **MIT** code; tile package ODbL | `a0ba8ba` (2026-12-13) | #2090, #2083, #1744, play mode, rendering; [notes](living-boston.md) |
-| [GeorgePosey/living-LA](https://github.com/GeorgePosey/living-LA) (Living Los Angeles) | fork of Living Boston for Los Angeles (2.26 million buildings, worldwide OSM/Overture/Terrarium bake); the new parts are the engine fixes it needed: `building:part` with outline suppression, roads laid on the drawn terrain triangles, bridge decks held between their ends | **MIT** code; data per source (TomTom terms rule out a public server) | `e21eac1` (2026-12-22), forked at `a0ba8ba` | #2083, #1930, #2004, #2090, data sources; [notes](living-la.md) |
-| [gelb2/LocationQuest](https://github.com/gelb2/LocationQuest) | abandoned Korean location game whose 3D map of Gwangju and Seoul survives: official building register + OSM/Overture baked into 960 m tiles of seven content-hashed JSON fact layers (source ID and `heightQuality` per building), geometry built in the client; failed on per-building photo verification (5 of 5,103 passed) | **MIT** code; data per source, OSM/Overture ODbL | `a683d7b` (2026-12-16) | #2090, #2083, #1744, #1930 (cautionary on per-building matching); [notes](locationquest.md) |
-| [RaemondBW/cablecar-simulator](https://github.com/RaemondBW/cablecar-simulator) | first-person SF cable car game in three.js: no GIS input; each route is a hand-typed list of cross streets with USGS-derived grades, integrated into one arc-length corridor that carries track, switches, seeded street-frontage buildings, `(s, offset)` traffic and signals | ISC per `package.json` (no LICENSE file); audio CC BY/CC0 | `e9e563f` (2026-12-16) | #2083, #1930 (grade), play mode; [notes](cablecar-simulator.md) |
-| [barasoukup/profily-ulic](https://github.com/barasoukup/profily-ulic) (Street Profiles) | click a street on the map, get its cross-section facade to facade: city surface maps first, else orthophoto kerbs (5 MB ONNX model in the browser), then OSM tags and rules; per-part source, standards checks, tested Streetmix export; accuracy measured against street photos by blind LLM-judged A/B | **MIT** code; Streetmix illustrations CC BY-SA 4.0 | `2a58630` (2026-12-18) | #2004, #1930 Generate Street, managed-street editor, Streetmix interop; [notes](profily-ulic.md) |
-| [Ride a bike through New York](https://bikenyc.netlify.app/) (bikenyc) | rideable Manhattan on three.js WebGPU, built by 100+ agents: OSM + Overture + NYC Open Data compiled into columnar fact packs (1 km packs of 128 m tiles, 13.8 MB); every street edge carries an ordered cross-section of measured strips, every building has two bits of confidence per attribute; geometry built in the client | **none** for code (no public source); map tables ODbL, bike stations excluded | deployed build of 2026-12-22 (no repo) | #2004, #1930, #2090, #2083, play mode; [notes](bikenyc.md) |
-| [ivannovazzi/moveet](https://github.com/ivannovazzi/moveet) (Moveet) | fleet simulator that gets believable traffic from plain OSM tags: signal plans derived from geometry as a pure function of time, IDM following, gridlock breaking, vehicles simulated on the centreline and offset into lanes for drawing, drive side looked up by location; deck.gl map | **MIT** code; bundled map ODbL | `17ef6b0` (v0.3.0, 2026-12-26) | play mode traffic, #2004, #1930, #2090; [notes](moveet.md) |
-| [burhanazeem/open-cambridge](https://github.com/burhanazeem/open-cambridge) (Open Cambridge) | civic rebuild of Cambridge, MA by about 20 people and their coding agents: dated snapshot of parcels, footprints and street polygons → walkable three.js city, zoning envelopes from a rules table, lidar-first building kit where a vision model only reads pixels, traffic replayed from counts, parking from leftover kerb; every part and claim carries its source | **MIT** code; City 2D data PDDL; City 3D models unclear | `bb36da9` (2026-12-27, four days old) | #2083, #1744, #1784, #2004, #2090, scenarios; [notes](open-cambridge.md) |
-| [eddyzow/bartsim](https://github.com/eddyzow/bartsim) (BART Simulator) | browser train simulator of BART's Red Line whose scenery pipeline paints whole streets from OSM: ways joined into roads, divided halves paired, turn pockets, tapers, continuous dashes, and a linter that counts striping faults; lidar roofs, clock-driven signals | **AGPL-3.0-only** code (same family as ours); 3D models and many sounds excluded; OSM/Overture ODbL | `7bae3a7` (2026-12-27, one squashed commit) | #2004, #1930, #2083, play mode; [notes](bartsim.md) |
-| [Teleoperator](https://mindblown.ai/games/teleoperator) (Mindblown) | the r/threejs "real SF city on WebGPU" robotaxi game: OSM layout, procedural components, look matched to reference photos by an agent | closed; no source | game page and Reddit thread (2026-10-13) | #2090, #2083 (cautionary); [notes](teleoperator.md) |
+| [Living Boston](living-boston.md) ([repo](https://github.com/RealMithrandir/living-boston)) | miniature metro on live public data; engine plus a folder per city | 🟢 MIT | `a0ba8ba` (2026-12-13) | #2090, #2083, #1744, play mode, rendering |
+| ↳ [Living Los Angeles](living-la.md) ([repo](https://github.com/GeorgePosey/living-LA)) | adds building parts, roads on drawn terrain, level bridge decks | 🟢 MIT | `e21eac1` (2026-12-22) | #2083, #1930, #2004, #2090 |
+| ↳ other Living cities | 64 projects on the [Living World](https://world.pja.fyi) list, most on this engine | varies | list of 2026-12-25 | not read one by one |
+| [Valdrada](valdrada.md) ([repo](https://github.com/mkturkcan/valdrada)), formerly BoundlessNYC | New York compiled from city records, for simulation and rendering | 🟢 MIT | `f453c1d`, `bef9783` (2026-10-09) | #2090, #1930, #2004, #2083, play mode, AI rendering |
+| ↳ [procedural-tokyo](procedural-tokyo.md) ([repo](https://github.com/jeantimex/tokyo)) | Tokyo driving game on Valdrada's architecture (its own code) | 🟡 MIT, no LICENSE file | `5a42b00` (2026-10-04) | #1930, #2004, #2083, #2090 |
+| [OpenGeoWorld](opengeoworld.md) ([repo](https://github.com/perezjoan/opengeoworld)) | any place up to 1 km, built live in the browser; exports GLB and 3D Tiles | 🟢 MIT | `2c42aa2` (2026-11-25) | #2083 roofs, #1930, #2004, #2090, exports |
+
+### One-city worlds: ride, drive or explore
+
+| Place | Project | What it is | Code | Read at | Feeds |
+|---|---|---|---|---|---|
+| New York | [bikenyc](bikenyc.md) ([site](https://bikenyc.netlify.app/)) | rideable Manhattan; every street is a list of measured strips | 🔴 none; tables ODbL | build of 2026-12-22 | #2004, #1930, #2090, #2083, play mode |
+| New York | [Slop New York](slop-newyork.md) ([repo](https://github.com/mrdoob/slop-newyork)) | drivable Manhattan; real streets, invented buildings | 🟢 MIT | `1b54e16` (2026-10-24) | #2090, #2083, #2004, #1930, play mode, rendering |
+| San Francisco | [SanFrancisco](sanfrancisco-webgpu.md) ([repo](https://github.com/ericrius1/SanFrancisco)) | multiplayer open world on WebGPU; whole city in 14 MB | 🔴 none | `696f7f7` (2026-10-01) | #2090, #2083, play mode, rendering |
+| San Francisco | [Teleoperator](teleoperator.md) ([game](https://mindblown.ai/games/teleoperator)) | robotaxi game matched to photos by an agent | 🔴 closed | game page (2026-10-13) | #2090, #2083 (cautionary) |
+| San Francisco | [Cable Car Simulator](cablecar-simulator.md) ([repo](https://github.com/RaemondBW/cablecar-simulator)) | cable car game built from a typed list of cross streets | 🟡 ISC, no LICENSE file | `e9e563f` (2026-12-16) | #2083, #1930 (grade), play mode |
+| Bay Area | [bartsim](bartsim.md) ([repo](https://github.com/eddyzow/bartsim)) | train simulator; the best rules here for painting OSM streets | 🟢 AGPL-3.0 | `7bae3a7` (2026-12-27) | #2004, #1930, #2083, play mode |
+| Zurich | [Zurich, live](zurich-live.md) ([repo](https://github.com/heynish/zurich-live)) | ride in live weather; OSM streets with measured width and offset | 🔴 none | `6a1e800` (2026-12-29) | #2004, #1930, #2090, #2083, play mode |
+| Seoul, Gwangju | [LocationQuest](locationquest.md) ([repo](https://github.com/gelb2/LocationQuest)) | abandoned location game; fact tiles by building ID, photo checks that failed | 🟢 MIT | `a683d7b` (2026-12-16) | #2090, #2083, #1744, #1930 (cautionary) |
+
+### Planning and civic tools
+
+| Project | What it is | Code | Read at | Feeds |
+|---|---|---|---|---|
+| [Open Cambridge](open-cambridge.md) ([repo](https://github.com/burhanazeem/open-cambridge)) | civic model of Cambridge, MA: zoning, lots, traffic, with a source per claim | 🟢 MIT; city 3D models unclear | `bb36da9` (2026-12-27) | #2083, #1744, #1784, #2004, #2090, scenarios |
+| [zoningviz](zoningviz.md) ([repo](https://github.com/kfarr/zoningviz)) | parcel redevelopment simulator; 3DStreet proof of concept | 🟢 MIT | `a6bc1aa`, `d07699a` | #1784, #1744, #2083, #2090 |
+
+### Building blocks: one piece of the problem
+
+| Piece | Project | What it is | Code | Read at | Feeds |
+|---|---|---|---|---|---|
+| Streets | [Street Profiles](profily-ulic.md) ([repo](https://github.com/barasoukup/profily-ulic)) | click a street, get its cross-section with a source per part | 🟢 MIT; drawings CC BY-SA | `2a58630` (2026-12-18) | #2004, #1930, Streetmix interop |
+| Streets | [strassenraumkarte](https://github.com/osmberlin/strassenraumkarte) | Berlin street-space map; lane model per OSM way | 🟢 Apache-2.0 | see the issues | #2004, #2005 (research is in those issues) |
+| Rail | [japan-rail-sim](https://github.com/alzin/japan-rail-sim) | track, sleeper and catenary dimensions | 🟢 MIT | see the issue | #2004 rail fidelity |
+| Traffic | [Moveet](moveet.md) ([repo](https://github.com/ivannovazzi/moveet)) | believable traffic and signals from plain OSM tags | 🟢 MIT | `17ef6b0` (2026-12-26) | play mode traffic, #2004, #1930, #2090 |
+| Buildings | [fable51-worlds](fable51-worlds.md) ([repo](https://github.com/PhiloLabs/fable51-worlds)) | agents author a place and fix it against photos | 🟢 MIT | `d240284` (2026-09-08) | #2083, #2090 |
+| Buildings | ↳ [buildings-generator](buildings-generator.md) ([repo](https://github.com/akbartus/buildings-generator)) | a model fills in a recipe per building; code builds it | 🟡 not stated | README only | #2083, #2090, #1744 |
 
 ## The pattern they converge on
 
@@ -73,6 +108,7 @@ source adapter        →  normalized facts           →  streamable tiles     
 - Moveet: Geofabrik OSM extract → (`osmium` clip and filter) → one GeoJSON road network per city, plus z14 JSON building tiles (geometry and height only, no IDs); the lane and signal rules run when the simulator loads the network
 - Open Cambridge: City GIS/assessor/USGS lidar → committed CSV and GeoJSON tables keyed by snapshot and row → static bundles for the walk, plus an exporter to 256 m GLB + JSON tiles
 - bartsim: OSM/Overture/USGS lidar and aerials → per-tile files of measured streets, buildings and trees (not published) → glTF models built in Blender, loaded by distance along the track; finished geometry, not facts, reaches the client
+- Zurich, live: swisstopo/canton survey/city data/OSM → (compiler not public) → 200 m tiles of finished meshes for the centre, plus 2 km street fact tiles keyed by OSM way ID for the canton, painted in a browser worker; both approaches in one app
 - OpenGeoWorld (the exception): no offline step, because the radius is capped at 1 km and the visitor waits 4–8 s; the browser fetches IGN/OSM vector tiles/DEMs directly → (in memory) → one GLB per place
 
 **The expensive alternative: a visual feedback loop.** fable51-worlds builds a
@@ -94,8 +130,19 @@ the same lesson measured: checking each building against photos passed 5 of
 stable IDs, and scenes store only user intent (references by ID plus
 overrides).
 
+## To add
+* GMNS - https://zephyr-data-specs.github.io/GMNS/spec/node/
+* OpenSidewalks - https://tcat.cs.washington.edu/opensidewalks/
+* FableFlight - https://github.com/FableFlightTeam/FableFlight (Rust, MIT; bridge heights without deck data, facade types; cited in [LocationQuest](locationquest.md))
+
 ## Adding an entry
 
+- Put the row in the group that fits, next to projects for the same place. If it's a
+  fork or direct descendant, put it under its parent with ↳.
+- **A new city on an engine we already list doesn't get its own entry.** Add one only
+  if it changes the engine, and then note just the changes.
+- Mark the code 🟢 yes, 🟡 ask first or 🔴 ideas only, and add the project to
+  "Can we use the code?". Keep the row to one line; detail belongs in the note.
 - Pin the commit SHA you read; young repos change daily and file links rot.
 - Record the license as found (a `package.json` field without a LICENSE file
   is worth noting).
