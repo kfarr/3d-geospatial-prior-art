@@ -188,6 +188,8 @@ turns one address into a parametric `spec.json` and a GLB.
 
 ## Related
 
+- [Open Medford and the other Open cities](open-medford.md): forks and relatives that
+  make this reusable elsewhere.
 - [buildings-generator](buildings-generator.md): the same split between vision
   model and geometry kernel.
 - [Living Boston](living-boston.md): the same metro area as a baked, streamed
