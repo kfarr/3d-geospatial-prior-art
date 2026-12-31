@@ -90,6 +90,12 @@ built; 54 link their code). The site says most run on
 - **It still duplicates.** Toronto is listed three times, and each project bakes its
   own copy of its city. Sharing an engine isn't the same as sharing the base.
 
+**Open X is heading the same way from the other end.** [Open Cambridge](open-cambridge.md)
+was built for one city. [Open Medford](open-medford.md) moved the city's values into a
+profile, and Somerville and Arlington now build on that. The code has nothing to do with
+Living Boston's; the split between engine and city is the same. These towns still take
+plenty of AI work each, so they show the split, not the "no AI" part.
+
 So the rule is: **use AI to write and improve the generator once. Run the generator
 on data for every city.** [fable51-worlds](fable51-worlds.md) and
 [LocationQuest](locationquest.md) show what happens the other way round: cost grows

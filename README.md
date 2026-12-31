@@ -30,7 +30,7 @@ art often have other terms than the code, so check the project's note before cop
 
 | | Projects |
 |---|---|
-| 🟢 **Yes**, keep their notice | **MIT:** Living Boston, Living Los Angeles, Valdrada, OpenGeoWorld, Slop New York, LocationQuest, Open Cambridge, zoningviz, Street Profiles, Moveet, fable51-worlds, japan-rail-sim · **Apache-2.0:** strassenraumkarte · **AGPL-3.0:** bartsim |
+| 🟢 **Yes**, keep their notice | **MIT:** Living Boston, Living Los Angeles, Valdrada, OpenGeoWorld, Slop New York, LocationQuest, Open Cambridge, Open Medford, Open Somerville, Open Arlington, Open Brookline, zoningviz, Street Profiles, Moveet, fable51-worlds, japan-rail-sim · **Apache-2.0:** strassenraumkarte · **AGPL-3.0:** bartsim |
 | 🟡 **Ask first**, license unclear | procedural-tokyo and Cable Car Simulator (named in `package.json`, no LICENSE file) · buildings-generator (none stated in the README) |
 | 🔴 **No**, ideas only | bikenyc (its map tables are ODbL), SanFrancisco, Zurich, live, Teleoperator |
 
@@ -42,13 +42,27 @@ usually ODbL: credit it, and keep any database you publish from it open.
 Grouped by what a project is for. **↳ marks a fork or direct descendant** of the row
 above. Full license terms, data terms and what we didn't check are in each note.
 
-### City engines: one codebase, many places
+### City families: Living X and Open X
+
+Two families with unrelated code and the same idea: **one shared base, and each place
+adds its own data.** *Living* cities started as an engine and lean towards a live,
+game-like metro. *Open* cities started as one civic model, Cambridge, whose neighbours
+are now turning it into an engine; they lean towards public records with a source for
+each. [What this means for a shared base](the-same-city.md#the-counter-example-no-ai-per-city).
 
 | Project | What it is | Code | Read at | Feeds |
 |---|---|---|---|---|
 | [Living Boston](living-boston.md) ([repo](https://github.com/RealMithrandir/living-boston)) | miniature metro on live public data; engine plus a folder per city | 🟢 MIT | `a0ba8ba` (2026-12-13) | #2090, #2083, #1744, play mode, rendering |
 | ↳ [Living Los Angeles](living-la.md) ([repo](https://github.com/GeorgePosey/living-LA)) | adds building parts, roads on drawn terrain, level bridge decks | 🟢 MIT | `e21eac1` (2026-12-22) | #2083, #1930, #2004, #2090 |
 | ↳ other Living cities | 64 projects on the [Living World](https://world.pja.fyi) list, most on this engine | varies | list of 2026-12-25 | not read one by one |
+| [Open Cambridge](open-cambridge.md) ([repo](https://github.com/burhanazeem/open-cambridge)) | civic model of Cambridge, MA: zoning, lots, traffic, with a source per claim | 🟢 MIT; city 3D models unclear | `bb36da9` (2026-12-27) | #2083, #1744, #1784, #2004, #2090, scenarios |
+| ↳ [Open Medford](open-medford.md) ([repo](https://github.com/natea/OpenMedford)) | makes Open Cambridge reusable: a profile per city, statewide data | 🟢 MIT; some city data unclear | `c8ad454` (2026-12-30) | #2090, #2083, #1744 |
+| ↳ [Open Somerville, Arlington, Brookline](open-medford.md) | two built on Open Medford, one (Brookline) separate code; better street widths from OSM | 🟢 MIT | `38d0a5c`, `5ef2820`, `9f5bb56` (2026-12-31) | #2004, #1930, #2083, #2090 |
+
+### Other city engines
+
+| Project | What it is | Code | Read at | Feeds |
+|---|---|---|---|---|
 | [Valdrada](valdrada.md) ([repo](https://github.com/mkturkcan/valdrada)), formerly BoundlessNYC | New York compiled from city records, for simulation and rendering | 🟢 MIT | `f453c1d`, `bef9783` (2026-10-09) | #2090, #1930, #2004, #2083, play mode, AI rendering |
 | ↳ [procedural-tokyo](procedural-tokyo.md) ([repo](https://github.com/jeantimex/tokyo)) | Tokyo driving game on Valdrada's architecture (its own code) | 🟡 MIT, no LICENSE file | `5a42b00` (2026-10-04) | #1930, #2004, #2083, #2090 |
 | [OpenGeoWorld](opengeoworld.md) ([repo](https://github.com/perezjoan/opengeoworld)) | any place up to 1 km, built live in the browser; exports GLB and 3D Tiles | 🟢 MIT | `2c42aa2` (2026-11-25) | #2083 roofs, #1930, #2004, #2090, exports |
@@ -70,7 +84,6 @@ above. Full license terms, data terms and what we didn't check are in each note.
 
 | Project | What it is | Code | Read at | Feeds |
 |---|---|---|---|---|
-| [Open Cambridge](open-cambridge.md) ([repo](https://github.com/burhanazeem/open-cambridge)) | civic model of Cambridge, MA: zoning, lots, traffic, with a source per claim | 🟢 MIT; city 3D models unclear | `bb36da9` (2026-12-27) | #2083, #1744, #1784, #2004, #2090, scenarios |
 | [zoningviz](zoningviz.md) ([repo](https://github.com/kfarr/zoningviz)) | parcel redevelopment simulator; 3DStreet proof of concept | 🟢 MIT | `a6bc1aa`, `d07699a` | #1784, #1744, #2083, #2090 |
 
 ### Building blocks: one piece of the problem
@@ -107,6 +120,7 @@ source adapter        →  normalized facts           →  streamable tiles     
 - bikenyc: OSM/Overture/NYC Open Data → (compiler not public) → `FWC3` columnar fact packs (1 km, sliced by 128 m tile) plus one city-wide street graph with a cross-section per edge, meshes built in the client; close to what #2090 proposes
 - Moveet: Geofabrik OSM extract → (`osmium` clip and filter) → one GeoJSON road network per city, plus z14 JSON building tiles (geometry and height only, no IDs); the lane and signal rules run when the simulator loads the network
 - Open Cambridge: City GIS/assessor/USGS lidar → committed CSV and GeoJSON tables keyed by snapshot and row → static bundles for the walk, plus an exporter to 256 m GLB + JSON tiles
+- Open Medford, Somerville, Arlington: MassGIS/USGS lidar/OSM/town GIS, listed with checksums in one profile per city → committed CSV and JSON tables → 1,000 ft walk tiles
 - bartsim: OSM/Overture/USGS lidar and aerials → per-tile files of measured streets, buildings and trees (not published) → glTF models built in Blender, loaded by distance along the track; finished geometry, not facts, reaches the client
 - Zurich, live: swisstopo/canton survey/city data/OSM → (compiler not public) → 200 m tiles of finished meshes for the centre, plus 2 km street fact tiles keyed by OSM way ID for the canton, painted in a browser worker; both approaches in one app
 - OpenGeoWorld (the exception): no offline step, because the radius is capped at 1 km and the visitor waits 4–8 s; the browser fetches IGN/OSM vector tiles/DEMs directly → (in memory) → one GLB per place
@@ -131,6 +145,9 @@ stable IDs, and scenes store only user intent (references by ID plus
 overrides).
 
 ## To add
+* OpenStreet3D - https://openstreet3d.org (Cyvl street scans, CC BY 4.0 as cited by [Open Somerville](open-medford.md); signs, markings and whole street models)
+* DriveBoston - https://github.com/markleary/drive-boston (207 km² driving game on city curb and sidewalk data; own engine, no LICENSE file)
+* Roam Here - https://github.com/ivo/roamhere (directory of 900 browser worlds as JSON, CC0; a list to search, not a project to read)
 * GMNS - https://zephyr-data-specs.github.io/GMNS/spec/node/
 * OpenSidewalks - https://tcat.cs.washington.edu/opensidewalks/
 * FableFlight - https://github.com/FableFlightTeam/FableFlight (Rust, MIT; bridge heights without deck data, facade types; cited in [LocationQuest](locationquest.md))
