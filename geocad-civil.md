@@ -116,6 +116,44 @@ negative, cut minus fill equals net. The interface shows a badge. A few such che
 on a generated street (strips add up, no gaps, grade under a limit) would be cheap,
 as the [bikenyc note](bikenyc.md) also suggests.
 
+## What engineers expect
+
+This is our judgment from reading the feature list and general knowledge of civil
+workflows. We haven't asked engineers. The aim would be **a clean handoff, not
+replacing their software.**
+
+| When | What | Why |
+|---|---|---|
+| Early | Exports in real map coordinates, with layers and dimensions | The drawing opens in the right place in their tool |
+| Early | A height profile along the street (#1930) | Ramps, drainage and earthwork depend on it |
+| Early | Import of survey linework and a terrain surface | Engineers start from a survey, not from OSM |
+| Later, as concept-level checks | Side slopes or walls, rough cut and fill, steep grades, ponding | Finds problems before detailed design |
+| Leave to their tools | Pipe sizing, design flows, stamped sheets, land registration | Errors carry liability |
+
+**Profile and cross slope are different things.** The profile is the slope *along*
+the street. Cross slope is the slope *across* it, and crowning is one kind. Cross
+slope moves water to the gutter; the profile moves it along to a drain.
+
+**Checklist for an export that lands in the right place (#1828, #2271):**
+
+- **Coordinates:** convert the scene's location to the local zone (US State Plane,
+  for example). Suggest one and let the user change it.
+- **Rotation:** true north and the zone's grid north can differ by a degree or more.
+  Over 200 m, 1° moves the far end about 3.5 m.
+- **Units:** set them in the file. US survey and international feet differ by 2 parts
+  per million, which is several feet at coordinates in the millions.
+- **A text note** giving zone, datum and units, plus "concept, not survey accurate".
+  Plain DXF has no dependable standard place for the coordinate system.
+- **Layer names** engineers know, such as the `C-ROAD-STRP` proposed in #1828.
+
+A first test: export one real street, open it over a city's kerb or parcel data in
+QGIS, and measure the offset. We haven't checked what coordinates our DXF export
+writes today.
+
+**Open question:** is DXF enough, or do engineers want LandXML, a common format for
+moving alignments and surfaces between civil tools? We saw no LandXML support here.
+Ask two or three engineers before building much.
+
 ## Cautions
 
 - **"Formal contracts" are not proofs.** The `.rattle` files are shown in the app
