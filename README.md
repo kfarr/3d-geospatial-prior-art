@@ -30,8 +30,8 @@ art often have other terms than the code, so check the project's note before cop
 
 | | Projects |
 |---|---|
-| 🟢 **Yes**, keep their notice | **MIT:** Living Boston, Living Los Angeles, Valdrada, OpenGeoWorld, Slop New York, LocationQuest, Open Cambridge, Open Medford, Open Somerville, Open Arlington, Open Brookline, zoningviz, Street Profiles, Moveet, fable51-worlds, japan-rail-sim, GeoCAD Civil · **Apache-2.0:** strassenraumkarte · **AGPL-3.0:** bartsim |
-| 🟡 **Ask first**, license unclear | procedural-tokyo and Cable Car Simulator (named in `package.json`, no LICENSE file) · buildings-generator (none stated in the README) |
+| 🟢 **Yes**, keep their notice | **MIT:** Living Boston, Living Los Angeles, Valdrada, OpenGeoWorld, Slop New York, LocationQuest, Open Cambridge, Open Medford, Open Somerville, Open Arlington, Open Brookline, zoningviz, Street Profiles, Moveet, fable51-worlds, japan-rail-sim, GeoCAD Civil, OpenStreet3D (code only) · **Apache-2.0:** strassenraumkarte · **AGPL-3.0:** bartsim |
+| 🟡 **Ask first** | **Non-commercial data:** OpenStreet3D's scans, layers and 3D model (CC BY-NC) · **License unclear:** procedural-tokyo and Cable Car Simulator (named in `package.json`, no LICENSE file) · buildings-generator (none stated in the README) |
 | 🔴 **No**, ideas only | bikenyc (its map tables are ODbL), SanFrancisco, Zurich, live, Teleoperator |
 
 **Map data:** nearly all of them contain OpenStreetMap data, so a compiled city is
@@ -92,6 +92,7 @@ each. [What this means for a shared base](the-same-city.md#the-counter-example-n
 | Piece | Project | What it is | Code | Read at | Feeds |
 |---|---|---|---|---|---|
 | Streets | [Street Profiles](profily-ulic.md) ([repo](https://github.com/barasoukup/profily-ulic)) | click a street, get its cross-section with a source per part | 🟢 MIT; drawings CC BY-SA | `2a58630` (2026-12-18) | #2004, #1930, Streetmix interop |
+| Streets | [OpenStreet3D](openstreet3d.md) ([repo](https://github.com/roadgnar/openstreet3d)) | street scans in parts of 65 US cities, plus federal LiDAR for most US streets read in the browser | 🟢 MIT; 🟡 own data CC BY-NC | `cf3042e` (2026-12-31) | #2090, #2004, #1930, #1828, #1223 |
 | Streets | [strassenraumkarte](https://github.com/osmberlin/strassenraumkarte) | Berlin street-space map; lane model per OSM way | 🟢 Apache-2.0 | see the issues | #2004, #2005 (research is in those issues) |
 | Rail | [japan-rail-sim](https://github.com/alzin/japan-rail-sim) | track, sleeper and catenary dimensions | 🟢 MIT | see the issue | #2004 rail fidelity |
 | Traffic | [Moveet](moveet.md) ([repo](https://github.com/ivannovazzi/moveet)) | believable traffic and signals from plain OSM tags | 🟢 MIT | `17ef6b0` (2026-12-26) | play mode traffic, #2004, #1930, #2090 |
@@ -124,6 +125,7 @@ source adapter        →  normalized facts           →  streamable tiles     
 - Open Medford, Somerville, Arlington: MassGIS/USGS lidar/OSM/town GIS, listed with checksums in one profile per city → committed CSV and JSON tables → 1,000 ft walk tiles
 - bartsim: OSM/Overture/USGS lidar and aerials → per-tile files of measured streets, buildings and trees (not published) → glTF models built in Blender, loaded by distance along the track; finished geometry, not facts, reaches the client
 - Zurich, live: swisstopo/canton survey/city data/OSM → (compiler not public) → 200 m tiles of finished meshes for the centre, plus 2 km street fact tiles keyed by OSM way ID for the canton, painted in a browser worker; both approaches in one app
+- OpenStreet3D: Cyvl street scans → (pipeline not public) → one GeoJSON file per layer per city, plus LiDAR tiles, some streamable. For other US streets there is no step of its own: the browser reads the federal LiDAR archive, which is already tiled, for an 80 m circle
 - OpenGeoWorld (the exception): no offline step, because the radius is capped at 1 km and the visitor waits 4–8 s; the browser fetches IGN/OSM vector tiles/DEMs directly → (in memory) → one GLB per place
 
 **The expensive alternative: a visual feedback loop.** fable51-worlds builds a
@@ -146,7 +148,6 @@ stable IDs, and scenes store only user intent (references by ID plus
 overrides).
 
 ## To add
-* OpenStreet3D - https://openstreet3d.org (Cyvl street scans, CC BY 4.0 as cited by [Open Somerville](open-medford.md); signs, markings and whole street models)
 * DriveBoston - https://github.com/markleary/drive-boston (207 km² driving game on city curb and sidewalk data; own engine, no LICENSE file)
 * Roam Here - https://github.com/ivo/roamhere (directory of 900 browser worlds as JSON, CC0; a list to search, not a project to read)
 * GMNS - https://zephyr-data-specs.github.io/GMNS/spec/node/
