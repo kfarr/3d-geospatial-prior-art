@@ -30,7 +30,7 @@ art often have other terms than the code, so check the project's note before cop
 
 | | Projects |
 |---|---|
-| 🟢 **Yes**, keep their notice | **MIT:** Living Boston, Living Los Angeles, Valdrada, OpenGeoWorld, Slop New York, LocationQuest, Open Cambridge, Open Medford, Open Somerville, Open Arlington, Open Brookline, zoningviz, Street Profiles, Moveet, fable51-worlds, japan-rail-sim · **Apache-2.0:** strassenraumkarte · **AGPL-3.0:** bartsim |
+| 🟢 **Yes**, keep their notice | **MIT:** Living Boston, Living Los Angeles, Valdrada, OpenGeoWorld, Slop New York, LocationQuest, Open Cambridge, Open Medford, Open Somerville, Open Arlington, Open Brookline, zoningviz, Street Profiles, Moveet, fable51-worlds, japan-rail-sim, GeoCAD Civil · **Apache-2.0:** strassenraumkarte · **AGPL-3.0:** bartsim |
 | 🟡 **Ask first**, license unclear | procedural-tokyo and Cable Car Simulator (named in `package.json`, no LICENSE file) · buildings-generator (none stated in the README) |
 | 🔴 **No**, ideas only | bikenyc (its map tables are ODbL), SanFrancisco, Zurich, live, Teleoperator |
 
@@ -85,6 +85,7 @@ each. [What this means for a shared base](the-same-city.md#the-counter-example-n
 | Project | What it is | Code | Read at | Feeds |
 |---|---|---|---|---|
 | [zoningviz](zoningviz.md) ([repo](https://github.com/kfarr/zoningviz)) | parcel redevelopment simulator; 3DStreet proof of concept | 🟢 MIT | `a6bc1aa`, `d07699a` | #1784, #1744, #2083, #2090 |
+| [GeoCAD Civil](geocad-civil.md) ([repo](https://github.com/sandrolaudares/geocad-civil)) | civil engineering CAD in the browser: road grades, side slopes, drainage, IFC | 🟢 MIT | `35b1600` (2027-01-01) | #1930 (grade), #1828, #2271, #1223, #463, #2090 |
 
 ### Building blocks: one piece of the problem
 
