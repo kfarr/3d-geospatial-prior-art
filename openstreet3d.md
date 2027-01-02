@@ -33,6 +33,21 @@ are a few thousand photos, so a downtown sample and not a whole city. The repo a
 lag behind the API: the docs name only Davis Square and Cambridge, and the repo marks no
 city `live`. Use the API's [scan list](https://openstreet3d.org/v1/scans.json).
 
+## Why it exists
+
+Cyvl scans streets for a living, and this opens part of that work to researchers, students
+and hobbyists, with a commercial license for everyone else. We read it as both a real
+contribution and a way to show what the scans can do. That is our inference; we haven't
+asked them.
+
+- **It is generous for its audience.** About 1.4 million street photos and 3,100 LiDAR
+  tiles are listed, with no account or key. The tools are MIT and also work on public data.
+- **It is a different kind of "open" from OpenStreetMap,** whose data allows commercial use.
+  The site states its terms clearly, but the similar name makes them worth checking.
+- **For 3DStreet, Cyvl is a possible data partner,** and the code is open source we can
+  learn from today.
+- **It is days old.** Expect coverage, docs and terms to keep changing.
+
 ## Can 3DStreet use it?
 
 - **The code, yes,** with their notice.
