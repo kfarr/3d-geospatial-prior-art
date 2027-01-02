@@ -53,7 +53,7 @@ city `live`. Use the API's [scan list](https://openstreet3d.org/v1/scans.json).
    the circle (80 m radius by default), up to about a million points.
 3. Decode with `laz-perf` (WebAssembly) and colour from a federal aerial photo.
 
-- **It works.** Seven US spots, run in a headless browser, were ready in 4 to 7 seconds.
+- **It works.** Eight US spots, run in a headless browser, were ready in 4 to 7 seconds.
 - **What we'd want it for:** ground height, roof height and tree cover for one scene,
   where we have no better source. It is an alternative to a terrain tile service for
   small areas, in the US only.
