@@ -151,7 +151,9 @@ QGIS, and measure the offset. We haven't checked what coordinates our DXF export
 writes today.
 
 **Open question:** is DXF enough, or do engineers want LandXML, a common format for
-moving alignments and surfaces between civil tools? We saw no LandXML support here.
+moving alignments and surfaces between civil tools? GeoCAD is little guide: it sends
+LandXML files to its Leica survey-point reader, which has no code for alignments or
+surfaces, and we saw no LandXML export.
 Ask two or three engineers before building much.
 
 ## Cautions
