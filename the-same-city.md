@@ -117,6 +117,8 @@ them however it likes.
 
 **Two rules for every layer.** Each value says **where it came from** (measured,
 estimated or invented, and the source). Each layer says **its license**.
+[OpenStreet3D](openstreet3d.md)'s draft block format reached nearly the same rules
+separately: every element has a `basis` and a `source`, and each source a license.
 
 ### The street layer is closest
 
